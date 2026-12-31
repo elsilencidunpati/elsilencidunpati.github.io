@@ -1,0 +1,60 @@
+backend:
+  name: github
+  repo: elsilencidunpati/elsilencidunpati.github.io
+  branch: main
+
+locale: es
+
+media_folder: "imagenes"
+public_folder: "/imagenes"
+
+site_url: https://elsilencidunpati.github.io
+display_url: https://elsilencidunpati.github.io
+
+collections:
+  - name: "noticias"
+    label: "Noticias y festivales"
+    folder: "contenidos/noticias"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Fecha", name: "date", widget: "datetime"}
+      - {label: "Fotografía", name: "image", widget: "image", required: false}
+      - {label: "Texto en valenciano", name: "val", widget: "markdown"}
+      - {label: "Texto en castellano", name: "es", widget: "markdown"}
+
+  - name: "historia"
+    label: "Historia y línea temporal"
+    folder: "contenidos/historia"
+    create: true
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Periodo histórico", name: "periodo", widget: "string"}
+      - {label: "Texto en valenciano", name: "val", widget: "markdown"}
+      - {label: "Texto en castellano", name: "es", widget: "markdown"}
+
+  - name: "archivo"
+    label: "Archivo histórico"
+    folder: "contenidos/archivo"
+    create: true
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Fotografía", name: "image", widget: "image"}
+      - {label: "Fecha histórica", name: "fecha", widget: "string", required: false}
+      - {label: "Procedencia", name: "fuente", widget: "string"}
+      - {label: "Descripción en valenciano", name: "val", widget: "text"}
+      - {label: "Descripción en castellano", name: "es", widget: "text"}
+
+  - name: "investigacion"
+    label: "Investigación y publicaciones"
+    folder: "contenidos/investigacion"
+    create: true
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Autoría", name: "autor", widget: "string"}
+      - {label: "Año", name: "year", widget: "number"}
+      - {label: "Enlace o DOI", name: "url", widget: "string", required: false}
+      - {label: "Documento PDF", name: "pdf", widget: "file", required: false}
+      - {label: "Resumen en valenciano", name: "val", widget: "markdown"}
+      - {label: "Resumen en castellano", name: "es", widget: "markdown"}
